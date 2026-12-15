@@ -48,8 +48,7 @@ const errorHandler: ErrorRequestHandler = (err: unknown, req, res, _next) => {
 
   req.log.error({ err }, 'Unhandled request error');
 
-  const message =
-    !isProduction && err instanceof Error ? err.message : 'Internal server error';
+  const message = !isProduction && err instanceof Error ? err.message : 'Internal server error';
 
   res.status(500).json({
     error: {
