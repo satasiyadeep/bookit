@@ -2,9 +2,11 @@ import path from 'node:path';
 import dotenv from 'dotenv';
 import { z } from 'zod';
 
-const rootEnvPath = path.resolve(import.meta.dirname, '../../../../.env');
-dotenv.config({ path: rootEnvPath, quiet: true });
-dotenv.config({ quiet: true });
+if (process.env.NODE_ENV !== 'test') {
+  const rootEnvPath = path.resolve(import.meta.dirname, '../../../../.env');
+  dotenv.config({ path: rootEnvPath, quiet: true });
+  dotenv.config({ quiet: true });
+}
 
 export const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
